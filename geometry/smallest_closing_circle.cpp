@@ -22,3 +22,11 @@ pair<vec, ld> mec(vector<vec> p) {
 	}
 	return { center, r };
 }
+
+vec circum_sphere(vec A, vec B, vec C, vec D) {
+    vec a = B - A, b = C - A, c = D - A;
+    ld det = a * (b % c);
+    if (abs(det) < EPS) return A;
+    vec t = b % c * (a * a) + (c % a) * (b * b) + (a % b) * (c * c);
+    return A + t / 2 / det;
+}

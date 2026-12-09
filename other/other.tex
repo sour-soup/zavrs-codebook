@@ -86,6 +86,17 @@ $$
 $$
 где $E = (x'_u)^2 + (y'_u)^2 + (z'_u)^2, F = x'_u x'_v + y'_u y'_v + z'_u z'_v, G = (x'_v)^2 + (y'_v)^2 + (z'_v)^2$.
 
+\text{Интегрирование и дифферинцирование}
+\begin{align*}
+	\dfrac{d}{dx}\arcsin x = \dfrac{1}{\sqrt{1-x^2}} &&& \dfrac{d}{dx}\arccos x = -\dfrac{1}{\sqrt{1-x^2}} \\
+	\dfrac{d}{dx}\tan x = 1+\tan^2 x &&& \dfrac{d}{dx}\arctan x = \dfrac{1}{1+x^2} \\
+	\int\tan ax = -\dfrac{\ln|\cos ax|}{a} &&& \int x\sin ax = \dfrac{\sin ax-ax \cos ax}{a^2} \\
+	\int e^{-x^2} = \frac{\sqrt \pi}{2} \text{erf}(x) &&& \int xe^{ax}dx = \frac{e^{ax}}{a^2}(ax-1)
+\end{align*}
+
+Интегрирование по частям:
+\[\int_a^bf(x)g(x)dx = [F(x)g(x)]_a^b-\int_a^bF(x)g'(x)dx\]
+
 \textbf{Теорема Безу:}
 Остаток от деления многочлена $P(x)$ на двучлен $(x - a)$ равен $P(a)$.
 
