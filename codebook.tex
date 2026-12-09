@@ -40,8 +40,11 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\setmainfont{Consolas}	
-\setmonofont{Monaco}
+\setmainfont{Consolas}
+\setmonofont{Consolas}
+
+\newfontfamily\cyrfont{Consolas}
+\newcommand{\cyr}[1]{{\cyrfont #1}}
 %\setCJKmainfont{Source Han Sans}
 % \setCJKmainfont{Consolas}
 %\setmainfont{sourcecodepro}
@@ -80,7 +83,7 @@ literate={\ \ }{{\ }}1
 
 \university{1}{Saratov State University}{SSU.png}
 \team{ZAVRS}{Eremenko, Utaliev, Yanchenko}
-\contest{Southern and Volga Russian Regional Contest}{10.11.2026}
+\contest{Northern Eurasia Finals}{13.12.2026}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -110,7 +113,6 @@ literate={\ \ }{{\ }}1
 
 
 \section{Basic}
-\tex{Contest Checklist}{basic/contest.tex}
 \code{Pragma optimization}{basic/pragma.cpp}
 \code{Hash Function}{basic/hash.cpp}
 \code{time + random}{basic/timeRandom.cpp}
@@ -125,6 +127,9 @@ literate={\ \ }{{\ }}1
 
 
 \section{Number Theory}
+\codewithtext{Fast Eratosthenes}{nt/FastEratosthenes.cpp}{
+Description: Prime sieve for generating all primes smaller than LIM. Time: LIM=1e9 $\approx$ 1.5s
+}
 \code{FFT}{nt/fft.cpp} %Нужно решить, оставить код Миши или накатить свой
 \code{NTT}{nt/ntt.cpp} %Нужно решить, оставить код Миши или накатить свой
 \codewithtext{FWHT}{nt/fwht.cpp}
@@ -148,7 +153,18 @@ $g(n) = \sum_{n | d} f(d) \Leftrightarrow  f(n) = \sum_{n|d}\mu(d / n)g(d)$
 \codewithtext{Discrete Root}{nt/discrete\_root.cpp}{Найти все $x$: $x^k \equiv a\; (\text{mod}\;n)$. $O(\sqrt m \log(m))$}  %пусть болтается
 \codewithtext{Discrete log}{nt/discreteLog.cpp}{$a^x \equiv  b\; (\text{mod}\;m)$. $O(\sqrt m \log(m))$}
 \codewithtext{Diophantine Equations}{nt/diophantine.cpp}{solutions to $ax + by = c$ where $x \in [xlow, xhigh]$ and $y \in [ylow, yhigh]$; returns \{cnt, leftsol, rightsol, gcd of a and b\}}
-\tex{Stern-Brocot Tree}{nt/sternBrocot.tex}
+\codewithtext{Stern-Brocot Tree and Frac-Binary search}{nt/sternBrocot.cpp}{
+	Дерево, содержащее все неотриц. дроби. На каждом узле стоит медианта $\frac{a + b}{c + d}$, дробей $\frac{a}{b}$ и $\frac{c}{d}$, стоящих в ближайших к этому узлу левом и правом верхних узлах. Все дроби несократимы и появляются ровно $1$ раз.
+
+	Нахождение ближайшей дроби к $p / q$ за $O(log^2(p + q))$. Храним текущую левую и правую границы $p_l / q_l$ и $p_r / q_r$.
+	Бинпоиском ищем макс. $a$: $\frac{p_l + a\,p_r}{q_l + a\,q_r}$ (если идём вправо по дерево), который ничего не ломает, обновляем границы.
+
+	В коде решается следующее: Description: Given $f$ and $N$, finds the smallest fraction $p/q \in [0, 1]$ such that $f(p/q)$ is true, and $p, q \le N$. You may want to throw an exception from $f$ if it finds an exact solution, in which case $N$ can be removed.
+	
+	Usage: fracBS([](Frac f) { return f.p>=3*f.q; }, 10); // {1,3} 
+	
+	Time: O($\log(N)$)
+}
 \codewithtext{Lattice Points Below Line}{nt/lattice\_points.cpp}{Number of integer points $(x;y)$ such for $0 \leq x < n$ and $0 < y \leq \lfloor k x+b\rfloor$}
 %добавить структуру для рациональных чисел. Нужно ли?? -нет конечно
 
@@ -170,6 +186,11 @@ $g(n) = \sum_{n | d} f(d) \Leftrightarrow  f(n) = \sum_{n|d}\mu(d / n)g(d)$
 Если нечетных вершин ровно две, то соединим их ребром, построим эйлеров цикл, затем удалим это ребро из цикла. Если правильно сдвинуть этот цикл, получим эйлеров путь.
 }
 \tex{Boruvka}{graph/boruvka.tex}
+\codewithtext{Maximum Clique}{graph/maxclique.cpp}{
+	Description: Quickly finds a maximum clique of a graph (given as symmetric bitset matrix; self-edges ignored). Can be used to find a maximum independent set by finding a clique of the complement graph.
+	
+	Time: Runs in about 1s for $n \approx 165$ and worst case random graphs (p=.90), 1s for adversarial data at $n \approx 57$. Runs faster for sparse graphs and many structured graphs. Use pragmas for extra speed.
+}
 
 
 \section{Flows}
