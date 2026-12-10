@@ -1,0 +1,137 @@
+\section*{Свойства чисел Фибоначчи:}
+
+\begin{enumerate}
+
+\item \textbf{Суммы и тождества}
+\begin{itemize}
+  \item $\sum_{i=1}^n F_i = F_{n+2} - 1$
+  \item $\sum_{i=1}^n F_i^2 = F_n \cdot F_{n+1}$
+  \item $F_1 + F_3 + \dots + F_{2n-1} = F_{2n}$
+  \item $F_2 + F_4 + \dots + F_{2n} = F_{2n+1} - 1$
+  \item $F_{n+1}F_{n-1} - F_n^2 = (-1)^n$
+  \item $F_{m+n} = F_{m+1}F_n + F_m F_{n-1}$
+\end{itemize}
+
+\item \textbf{Делимость и НОД}
+\begin{itemize}
+  \item $\gcd(F_m, F_n) = F_{\gcd(m,n)}$
+  \item $F_m \mid F_n$ тогда и только тогда, когда $m \mid n$
+  \item $F_n$ чётно тогда и только тогда, когда $n$ кратно 3
+  \item $F_n$ делится на 5 тогда и только тогда, когда $n$ кратно 5
+\end{itemize}
+
+\item \textbf{Представление чисел и суммы}
+\begin{itemize}
+  \item Любое натуральное число единственным образом представляется как сумма непоследовательных чисел Фибоначчи (теорема Цекендорфа)
+  \item Сумма чисел по диагонали треугольника Паскаля даёт числа Фибоначчи
+\end{itemize}
+
+\item \textbf{Связь с комбинаторикой}
+\begin{itemize}
+  \item $F_{n+1}$ равно количеству способов замостить полоску длины $n$ плитками $1\times1$ и $1\times2$
+  \item $F_n$ — количество двоичных строк длины $n-2$ без двух подряд идущих единиц (для $n \ge 2$)
+  \item Числа Фибоначчи считают количество путей на графе, способы подъёма по лестнице и т.п.
+\end{itemize}
+
+\item \textbf{Матричное представление}
+\[
+\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}^n
+=
+\begin{pmatrix} F_{n+1} & F_n \\ F_n & F_{n-1} \end{pmatrix}
+\]
+Это даёт быстрый способ вычисления $F_n$ за $O(\log n)$.
+
+\item \textbf{Свойства простоты}
+\begin{itemize}
+  \item Если $F_n$ простое и $n > 4$, то $n$ тоже простое (обратное неверно: $F_4=3$ — исключение, а $F_{19}=4181=37\times113$)
+  \item Любой простой делитель $F_n$ имеет вид $kn \pm 1$ (кроме малых исключений)
+\end{itemize}
+
+\end{enumerate}
+
+
+\section*{Свойства логарифмов:}
+
+\begin{enumerate}
+
+\item \textbf{Определение и основное тождество}
+\begin{itemize}
+  \item $\log_a b = c \iff a^c = b$ \quad ($a>0,\ a\neq1,\ b>0$)
+  \item $a^{\log_a b} = b$
+  \item $\log_a a = 1$
+  \item $\log_a 1 = 0$
+\end{itemize}
+
+\item \textbf{Логарифм произведения, частного и степени}
+\begin{itemize}
+  \item $\log_a(xy) = \log_a x + \log_a y$
+  \item $\log_a \dfrac{x}{y} = \log_a x - \log_a y$
+  \item $\log_a x^k = k\log_a x$
+  \item $\log_a \sqrt[n]{x} = \dfrac{1}{n}\log_a x$
+\end{itemize}
+
+\item \textbf{Переход к новому основанию}
+\begin{itemize}
+  \item $\log_a b = \dfrac{\log_c b}{\log_c a}$
+  \item $\log_a b = \dfrac{1}{\log_b a}$
+  \item $\log_{a^k} b = \dfrac{1}{k}\log_a b$
+  \item $\log_{a^k} b^m = \dfrac{m}{k}\log_a b$
+\end{itemize}
+
+\item \textbf{Основные следствия}
+\begin{itemize}
+  \item $a^{\log_c b} = b^{\log_c a}$
+  \item $\log_a b \cdot \log_b c = \log_a c$
+  \item $\log_a b \cdot \log_b a = 1$
+\end{itemize}
+
+\item \textbf{Область допустимых значений}
+\begin{itemize}
+  \item Основание: $a>0$, $a\neq1$
+  \item Аргумент: $b>0$
+  \item $\log_a x$ определён только при $x>0$
+\end{itemize}
+
+\end{enumerate}
+
+\section*{Свойства GCD и LCM:}
+
+\begin{enumerate}
+
+\item \textbf{Связь GCD и LCM}
+\begin{itemize}
+  \item $\gcd(a,b)\cdot\operatorname{lcm}(a,b)=|a\cdot b|$
+  \item $\operatorname{lcm}(a,b)=\dfrac{|a\cdot b|}{\gcd(a,b)}$
+  \item $\gcd(a,b)=\dfrac{|a\cdot b|}{\operatorname{lcm}(a,b)}$
+\end{itemize}
+
+\item \textbf{Алгоритм Евклида и следствия}
+\begin{itemize}
+  \item $\gcd(a,b)=\gcd(b,\,a\bmod b)$ \quad (для $b\neq0$)
+  \item $\gcd(a,b)=\gcd(a-b,\,b)=\gcd(a,\,b-a)$
+  \item $\gcd(a,b)=\gcd(a,\,b\bmod a)$
+  \item Расширенный алгоритм Евклида: $\exists x,y\in\mathbb{Z}$ такие, что $ax+by=\gcd(a,b)$ (лемма Безу)
+  \item $a$ и $b$ взаимно просты $\iff \gcd(a,b)=1 \iff \exists x,y:\ ax+by=1$
+\end{itemize}
+
+\item \textbf{Разложение на простые множители}
+\begin{itemize}
+  \item Если $a=\prod p_i^{\alpha_i}$, $b=\prod p_i^{\beta_i}$, то
+  \[
+  \gcd(a,b)=\prod p_i^{\min(\alpha_i,\beta_i)},\qquad
+  \operatorname{lcm}(a,b)=\prod p_i^{\max(\alpha_i,\beta_i)}
+  \]
+  \item $\gcd(a,b)=1 \iff$ разложения $a$ и $b$ не имеют общих простых множителей
+  \item $\gcd(a^m,b^m)=\gcd(a,b)^m$
+\end{itemize}
+
+\item \textbf{Взаимная простота и полезные факты}
+\begin{itemize}
+  \item Если $\gcd(a,b)=1$ и $a\mid bc$, то $a\mid c$ (лемма Евклида)
+  \item Если $\gcd(a,b)=1$, то $\gcd(a,bc)=\gcd(a,c)$
+  \item Если $\gcd(a,b)=1$ и $\gcd(a,c)=1$, то $\gcd(a,bc)=1$
+  \item $\gcd(a,b)=1 \iff \gcd(a+b,\,ab)=1$
+  \item $\gcd(a,\,b)=\gcd(a,\,b+ka)$ для любого $k\in\mathbb{Z}$
+\end{itemize}
+
+\end{enumerate}
